@@ -68,7 +68,7 @@ python3 examples/agm_belief_revision_jtms.py
 ---
 
 ## Complete `neurosymbolic-ai` 6-Repository Stack
-1. **[`symbolizers`](https://github.com/neurosymbolic-ai/symbolizers)** — Neural-to-symbolic grounding, `GLiNER` `INT8`, `json-ld-markdown`, `Docling` & grammar decoders.
+1. **[`symbolizers`](https://github.com/neurosymbolic-ai/symbolizers)** — Neural-to-symbolic grounding, `GLiNER` `INT8`, `SapBERT`, `Docling` & grammar decoders.
 2. **[`ontologies-and-schemas`](https://github.com/neurosymbolic-ai/ontologies-and-schemas)** — `Schema.org` `JSON-LD`, `SNOMED CT`, `FIBO`, `W3C DPV`, `Brick`, `PROV-O` & `SHACL` shapes.
 3. **[`symbolic-ai-engines`](https://github.com/neurosymbolic-ai/symbolic-ai-engines)** — `Datalog`, `Prolog`, `ASP` (`Clingo`), `SMT` (`Z3`), `Drools`, `E-Graphs`, `PDDL`, `Lean 4` & `AGM`.
 4. **[`frameworks-and-architectures`](https://github.com/neurosymbolic-ai/frameworks-and-architectures)** — `Scallop`, `DeepProbLog`, `LTNtorch`, `Synalinks`, `AlphaGeometry2`, `LLM-Modulo` & `LangChain` contrast.
