@@ -1,0 +1,17 @@
+name: "⚙️ Propose a Symbolic AI Solver, Logic Engine, or Example"
+description: "Suggest a Datalog, Prolog, ASP, SAT/SMT, E-Graph, Planner, ITP, or Rule engine."
+title: "[Symbolic Engine]: "
+labels: ["symbolic-engine", "enhancement"]
+body:
+  - type: input
+    id: engine
+    attributes:
+      label: Engine Name & Repository URL
+    validations:
+      required: true
+  - type: textarea
+    id: formalism
+    attributes:
+      label: Logical Formalism, Complexity & Termination Properties
+    validations:
+      required: true

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Symbolic AI Engines & Formal Logics: Engineering Comparison across Datalog, Prolog, ASP, SMT, Rules, OWL/SHACL, E-Graphs, PDDL, Theorem Provers & Belief Revision"
+message: "If you reference this taxonomy, comparison dataset, or executable reference suite in research or engineering documentation, please cite it using the metadata below."
+type: dataset
+authors:
+  - name: "Neuro-Symbolic AI Open Collective"
+repository-code: "https://github.com/neurosymbolic-ai/symbolic-ai-engines"
+url: "https://neurosymbolic-ai.github.io/symbolic-ai-engines/"
+license: CC-BY-4.0
+version: "2026.12"
+date-released: "2026-12-07"
+keywords:
+  - "symbolic AI"
+  - "Datalog"
+  - "Prolog"
+  - "Answer Set Programming"
+  - "SMT solver"
+  - "Z3"
+  - "Clingo"
+  - "Lean 4"
+  - "OWL SHACL"
+  - "AGM belief revision"
