@@ -1,35 +1,25 @@
-# Epistemic Logic (`Kleene K3`), Truth Maintenance (`JTMS`), and `AGM` Belief Revision
+# Epistemic Logic (`Kleene K3`), Temporal Graph Logic (`PyReason`), `JTMS` & `AGM` Belief Revision
 
-[← `Symbolic AI Engines` Master README](../README.md) · [📊 Engine Comparison CSV](../data/symbolic-ai-engines-matrix.csv) · [🔎 Stage 1: `AI Symbolizers`](https://github.com/neurosymbolic-ai/symbolizers)
+[← `Symbolic AI Engines` Master README](../README.md) · [📊 `57`-Engine CSV](../data/symbolic-ai-engines-catalog.csv) · [🏭 `Who Uses Symbolic Engines?`](../adopters-and-projects/who-uses-symbolic-ai-engines.md) · [🌍 `Global AI Nations`](https://github.com/world-ai-observatory/global-ai-nations-scorecard)
 
-Classical monotonic logic assumes facts only accumulate ($\Gamma \subseteq \Gamma'$). Real-world operational systems face **incomplete knowledge (`UNKNOWN`)** and **mutating/retracted premises** (*"Vendor Helvetia was `APPROVED` at Turn 2, then `SANCTIONED` at Turn 12"*).
-
-In append-only LLM context windows, retracted premises leave behind stale downstream conclusions (**"Zombie Context"**). Classical Symbolic AI solved both problems forty years ago through **Strong Kleene 3-Valued Logic (`K3`)**, **Justification Truth Maintenance Systems (`JTMS`, Doyle 1979)**, and **Alchourrón–Gärdenfors–Makinson (`AGM`, 1985) Belief Revision**.
+Real-world agents operate under **partial observability (`UNKNOWN`)** and **retracted facts over time** (*"Supplier was cleared at Turn 2, then sanctioned at Turn 10"*). Append-only LLM prompts suffer from **belief inertia ("Zombie Context")** on [`AGM-Bench`](https://openreview.net/forum?id=2s1BujG84C). Symbolic AI solves this via **Strong Kleene `K3`**, **Generalized Annotated Temporal Logic (`PyReason`)**, **Doyle's `JTMS` (1979)**, and **Alchourrón–Gärdenfors–Makinson (`AGM`, 1985) Belief Contraction**.
 
 ![AGM Belief Revision Dependency DAG Cascade Contraction](../images/agm-agm-belief-revision-dependency-dag.png)
 
 ---
 
-## 1. Strong Kleene 3-Valued Epistemic Gate (`K3`: `FALSE < UNKNOWN < TRUE`)
+## 1. Deep-Research Directory of Temporal & Belief-Revision Engines
 
-Ordering truth values on the epistemic lattice $\text{FALSE} (-1) < \text{UNKNOWN} (0) < \text{TRUE} (+1)$ with $a \land b = \min(a, b)$ and $a \lor b = \max(a, b)$ yields a sound **Abstention & State-Acquisition Gate**:
-- $\text{FALSE} \land \text{UNKNOWN} = \mathbf{\text{FALSE}}$ $\rightarrow$ **Immediate `REJECT`** (one known violation suffices to block execution without waiting for missing sensors).
-- $\text{TRUE} \land \text{UNKNOWN} = \mathbf{\text{UNKNOWN}}$ $\rightarrow$ **`ABSTAIN_FETCH_STATE`** (forbids guessing when a required precondition has not yet been queried).
-- $\text{TRUE} \land \text{TRUE} = \mathbf{\text{TRUE}}$ $\rightarrow$ **`COMMIT`**.
+| Engine & Repository | Background & Core Architecture | Key People Involved | Country & Founding Institutions | Last Activity & License |
+| :--- | :--- | :--- | :--- | :--- |
+| **[PyReason](https://github.com/lab-v2/pyreason)** | Numba-JIT-accelerated Generalized Annotated Logic engine propagating open-world [l, u] truth intervals over temporal NetworkX property graphs with full rule-trace explainability. | Paulo Shakarian, Dyuman Aditya, Kaustuv Mukherji | [🇺🇸 USA](https://github.com/world-ai-observatory/global-ai-nations-scorecard/blob/main/countries/us-united-states.md)<br>Arizona State University (Lab-V2) | `Active (2026-10)`<br>`BSD-2-Clause` |
+| **[Doyle JTMS & AGM Contraction DAGs](https://github.com/neurosymbolic-ai/symbolic-ai-engines/blob/main/examples/agm_belief_revision_jtms.py)** | Foundational 1979/1985 truth-maintenance and rational belief-contraction formalism tracking explicit premise-support DAGs to purge retracted 'zombie' agent conclusions. | Jon Doyle (JTMS); Carlos Alchourrón, Peter Gärdenfors, David Makinson (AGM) | [🇺🇸 USA](https://github.com/world-ai-observatory/global-ai-nations-scorecard/blob/main/countries/us-united-states.md) · [🇦🇷 Argentina](https://github.com/world-ai-observatory/global-ai-nations-scorecard/blob/main/countries/ar-argentina.md) · [🇸🇪 Sweden](https://github.com/world-ai-observatory/global-ai-nations-scorecard/blob/main/countries/se-sweden.md) · [🇦🇺 Australia](https://github.com/world-ai-observatory/global-ai-nations-scorecard/blob/main/countries/au-australia.md)<br>MIT AI Lab, Univ. of Buenos Aires, Lund University & Macquarie Univ. | `Active Reference (2026)`<br>`MIT (Reference Code)` |
 
 ---
 
-## 2. `AGM` Belief Revision & `JTMS` Cascade Contraction
+## 2. Strong Kleene `K3` + `AGM` Contraction Mechanics
 
-Under the **AGM Postulates** (*Success*, *Inclusion*, *Vacuity*, *Consistency*, *Extensionality*, and *Minimal Change / Preservation*, extended to multi-step updates by **Darwiche & Pearl 1997**):
-1. Every derived belief $D_i$ stores its explicit **support set** of premises/lemmas in a directed Justification DAG.
-2. **Contraction ($K \div p$) before Expansion ($+ \neg p$, Levi Identity):** When premise $F_1$ changes from `APPROVED` to `SANCTIONED`, breadth-first traversal over the Justification DAG deterministically retracts all downstream conclusions ($D_1, D_2$) supported solely by $F_1$, while strictly **preserving** unrelated beliefs ($F_2$).
-
-*Execute both mechanisms in standard-library Python:*
-- `python3 examples/agm_belief_revision_jtms.py`
-- `python3 examples/symbolic_engines_stdlib_suite.py`
-
-## Primary References
-- Carlos E. Alchourrón, Peter Gärdenfors, David Makinson, *"On the Logic of Theory Change: Partial Meet Contraction and Revision Functions"*, *Journal of Symbolic Logic* 50(2), 510–530, 1985: https://doi.org/10.2307/2274239
-- Jon Doyle, *"A Truth Maintenance System"*, *Artificial Intelligence* 12(3), 231–272, 1979.
-- Adnan Darwiche, Judea Pearl, *"On the Logic of Iterated Belief Revision"*, *Artificial Intelligence* 89(1–2), 1–29, 1997.
+- **Epistemic Lattice ($\text{FALSE} < \text{UNKNOWN} < \text{TRUE}$):** $\text{TRUE} \land \text{UNKNOWN} = \text{UNKNOWN} \implies \text{ABSTAIN\_FETCH\_STATE}$; $\text{FALSE} \land \text{UNKNOWN} = \text{FALSE} \implies \text{REJECT}$ immediately.
+- **Justification-DAG Contraction ($K \div p$):** Breadth-first traversal over explicit premise supports purges derived conclusions whose sole support was retracted while strictly preserving independent beliefs (*Inclusion* & *Preservation*).
+- **Visual Reference Diagrams:** [Architecture](../images/agm-architecture-diagram.png) · [Flowchart](../images/agm-flowchart-diagram.png) · [Infographic](../images/agm-infographic.png) · [Schematic](../images/agm-schematic-diagram.png) · [Zombie-Context Attention Drift](../images/agm-zombie-context-attention-heatmap.png).
+- **Runnable Stdlib Python Demos:** [`../examples/agm_belief_revision_jtms.py`](../examples/agm_belief_revision_jtms.py) & [`../examples/symbolic_engines_stdlib_suite.py`](../examples/symbolic_engines_stdlib_suite.py).

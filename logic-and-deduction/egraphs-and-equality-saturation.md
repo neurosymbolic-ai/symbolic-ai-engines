@@ -1,18 +1,24 @@
-# E-Graphs & Equality Saturation: `egg` and `egglog` (Unifying Datalog with Term Rewriting)
+# E-Graphs & Equality Saturation (`2` Engines): `egg` and `egglog`
 
-[← `Symbolic AI Engines` Master README](../README.md) · [📊 Engine Comparison CSV](../data/symbolic-ai-engines-matrix.csv) · [🔎 Stage 1: `AI Symbolizers`](https://github.com/neurosymbolic-ai/symbolizers)
+[← `Symbolic AI Engines` Master README](../README.md) · [📊 `57`-Engine CSV](../data/symbolic-ai-engines-catalog.csv) · [🏭 `Who Uses Symbolic Engines?`](../adopters-and-projects/who-uses-symbolic-ai-engines.md) · [🌍 `Global AI Nations`](https://github.com/world-ai-observatory/global-ai-nations-scorecard)
 
-Classical term-rewriting engines suffer from the **phase-ordering problem**: applying rewrite rule $A \to B$ destructively mutates the AST, potentially blocking a better rewrite $A \to C$. **Equality Saturation** over **E-Graphs** (equivalence graphs, popularized in Rust by **`egg`** and unified with Datalog in **`egglog`**) applies all equational rewrite rules **non-destructively in parallel**, compactly representing exponentially many equivalent expressions in polynomial space via congruence closure before extracting the globally optimal term.
-
----
-
-## 1. Architectural Breakthrough of `egg` & `egglog`
-
-1. **E-Classes & E-Nodes + Rebuilt Congruence Closure:** An e-graph groups equivalent expressions into **e-classes** ($a \times 2 \equiv a \ll 1$); `egg` amortized congruence-closure rebuilding to run `10×–100×` faster than SMT-embedded e-graphs.
-2. **`egglog` (PLDI 2023 — Datalog $\cup$ Equality Saturation):** Unifies relational **Datalog** (`PTIME` Horn rules, semi-naive evaluation) with **equational reasoning** (`(rewrite (Mul x 2) (Shl x 1))`) and lattice analyses inside one declarative fixpoint language—powering ` Cranelift` compiler backends, algebraic simplifiers (`SymPy`/tensor graph compilers), and hardware CAD synthesis.
+Classical term rewriting suffers from the **phase-ordering problem**: destructively applying rewrite $A \to B$ may permanently block a globally superior rewrite sequence $A \to C \to D$. **Equality Saturation** over **E-Graphs** (equivalence graphs, rooted in Greg Nelson & Derek Oppen's 1980 congruence closure and revolutionized for program optimization by Ross Tate et al. 2009 and **`egg` / `egglog`** at the University of Washington) applies all equational rewrites **non-destructively in parallel**, storing exponentially many equivalent programs in polynomial space.
 
 ---
 
-## 2. Primary Repositories & Papers
-- **[`egraphs-good/egg`](https://github.com/egraphs-good/egg)** — Max Willsey et al., *"egg: Fast and Extensible Equality Saturation"*, POPL 2021 (MIT, Rust): https://arxiv.org/abs/2004.03082
-- **[`egraphs-good/egglog`](https://github.com/egraphs-good/egglog)** — Yihong Zhang et al., *"Better Together: Unifying Datalog and Equality Saturation"*, PLDI 2023 (MIT, Rust & `egglog` Python bindings): https://arxiv.org/abs/2304.04332
+## 1. Deep-Research Directory of E-Graph Engines
+
+| Engine & Repository | Background & Core Architecture | Key People Involved | Country & Founding Institutions | Last Activity & License |
+| :--- | :--- | :--- | :--- | :--- |
+| **[egg](https://github.com/egraphs-good/egg)** | POPL 2021 Rust library introducing amortized e-class congruence-closure rebuilding, enabling fast non-destructive equality saturation for compilers and numerical expression synthesis. | Max Willsey, Chandrakana Nandi, Yisu Remy Wang, Zachary Tatlock | [🇺🇸 USA](https://github.com/world-ai-observatory/global-ai-nations-scorecard/blob/main/countries/us-united-states.md)<br>University of Washington & UC Berkeley | `Active (2026-09)`<br>`MIT` |
+| **[egglog](https://github.com/egraphs-good/egglog)** | PLDI 2023 engine unifying semi-naive relational Datalog with e-graph equational rewriting and lattice analyses in one fixpoint language (Rust + Python bindings). | Yihong Zhang, Max Willsey, Remy Wang, Zachary Tatlock | [🇺🇸 USA](https://github.com/world-ai-observatory/global-ai-nations-scorecard/blob/main/countries/us-united-states.md)<br>University of Washington & UC Berkeley | `Active (2026-12)`<br>`MIT` |
+
+---
+
+## 2. Why `egglog` Bridges Compiler Rewriting and Symbolic AI
+
+- **`egglog` (`PLDI 2023`)** unifies **Datalog** (`PTIME` relational fixpoints) with **congruence closure** (`(rewrite (Mul x 2) (Shl x 1))`) and lattice analyses—powering WebAssembly/Rust compiler optimization (`Cranelift` in `Wasmtime`), tensor computation-graph fusion, and symbolic algebra simplification.
+
+## Primary References
+- Max Willsey et al., *"egg: Fast and Extensible Equality Saturation"*, POPL 2021: https://arxiv.org/abs/2004.03082
+- Yihong Zhang et al., *"Better Together: Unifying Datalog and Equality Saturation"* (`egglog`), PLDI 2023: https://arxiv.org/abs/2304.04332
