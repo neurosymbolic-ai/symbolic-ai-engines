@@ -8,7 +8,6 @@ This repository profiles **`57` symbolic and neuro-symbolic reasoning engines** 
 > This catalog (`57` engines & `16` adopter systems) was researched and cross-checked with **Deep AI Research** against live GitHub repositories and primary academic literature. If you notice a new commit/release milestone, missing co-author or lab affiliation, or an additional open-source engine or production adopter, **[Pull Requests](https://github.com/neurosymbolic-ai/symbolic-ai-engines/pulls)** and **[Issues](https://github.com/neurosymbolic-ai/symbolic-ai-engines/issues)** are warmly invited (see [`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
 > **🧭 Quick Navigation:**
-> - **🌐 Interactive Filterable Engine & Adopter Matrices (GitHub Pages):** [neurosymbolic-ai.github.io/symbolic-ai-engines](https://neurosymbolic-ai.github.io/symbolic-ai-engines/)
 > - **📊 Machine-Readable Datasets (`data/`):**
 >   - [`data/symbolic-ai-engines-catalog.csv`](data/symbolic-ai-engines-catalog.csv) — **Full `57`-Engine Metadata** *(background, key people, countries, institutions, last GitHub activity, license)*
 >   - [`data/symbolic-engine-adopters.csv`](data/symbolic-engine-adopters.csv) — **`16` Production & Research Adopters** *(project description, symbolic engine used, countries & institutions)*
