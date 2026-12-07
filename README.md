@@ -74,3 +74,14 @@ python3 examples/agm_belief_revision_jtms.py
 4. **[`frameworks-and-architectures`](https://github.com/neurosymbolic-ai/frameworks-and-architectures)** — `Scallop`, `DeepProbLog`, `LTNtorch`, `Synalinks`, `AlphaGeometry2`, `LLM-Modulo` & `LangChain` contrast.
 5. **[`reasoning-datasets-and-benchmarks`](https://github.com/neurosymbolic-ai/reasoning-datasets-and-benchmarks)** — `28` evaluation suites (`ARC-AGI`, `BFCL V4`, `FOLIO`, `AGM-Bench`, `GSM-Symbolic`, `PlanBench`).
 6. **[`mcp-and-agent-security`](https://github.com/neurosymbolic-ai/mcp-and-agent-security)** — MCP poisoning scanners, microVM/Wasm sandboxes, safe `Text-to-SQL` & symbolic pre-execution airlocks.
+
+---
+
+## Selected Literature on Deductive Solvers, Belief Revision & Symbolic Engines
+
+- **[De Moura, L. & Bjørner, N. (TACAS 2008) — Z3: An Efficient SMT Solver](https://github.com/Z3Prover/z3)** — Satisfiability Modulo Theories (`QF_LIA`, `QF_LRA`, bit-vectors) and minimal `UNSAT` core extraction.
+- **[Gebser, M. et al. — Potassco Clingo & Answer Set Programming](https://potassco.org/)** — Non-monotonic stable-model semantics for combinatorial configuration, diagnosis, and default reasoning.
+- **[Alchourrón, Gärdenfors & Makinson (JSL, 1985) — On the Logic of Theory Change (AGM Postulates)](https://plato.stanford.edu/entries/logic-belief-revision/)** — Formal contraction and revision axioms preventing contradictory zombie state in long-horizon agents.
+- **[What Is Symbolic AI? Logic Programming, Constraint Solvers & Rule Engines](https://www.iunera.com/kraken/neuro-symbolic-ai/what-is-symbolic-ai/)** — Architectural guide to Datalog, Prolog, SMT, production rule systems, and verifiable proof traces.
+- **[Henry Kautz's Six Neuro-Symbolic Architectures & Solver-in-the-Loop Coupling](https://www.iunera.com/kraken/neuro-symbolic-ai/six-types-of-neuro-symbolic-ai-kautz-taxonomy-and-alphageometry/)** — How modern systems pair neural heuristic search with exact deductive and algebraic engines.
+- **[JVM & CPU Symbolic Manifold Runtime Reference (YPipe)](https://ypipe.com/)** — Deterministic symbolic loop enforcing FOL/Kleene invariants and tool-call pre/post-conditions on local models.
